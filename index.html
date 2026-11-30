@@ -63,8 +63,8 @@
   "description": "CHALANT is a Dallas–Fort Worth social media agency. Campaign strategy, content creation, and community management, without paid ads."
 }
 </script>
-<link rel="icon" href="favicon.png?v=process1">
-<link rel="apple-touch-icon" href="favicon.png?v=process1">
+<link rel="icon" href="favicon.png?v=story1">
+<link rel="apple-touch-icon" href="favicon.png?v=story1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;1,14..32,400&family=Montserrat:wght@500;600;700&family=Playfair+Display:wght@500;600;700&display=swap">
@@ -112,6 +112,7 @@
   .intro__inner,
   .included__inner,
   .process__inner,
+  .story__inner,
   .footer__inner{max-width:1180px}
   .hero,
   .method,
@@ -122,6 +123,7 @@
   .intro,
   .included,
   .process,
+  .story,
   .footer{
     padding-left:max(16px,4.5vw,env(safe-area-inset-left,0px));
     padding-right:max(16px,4.5vw,env(safe-area-inset-right,0px));
@@ -192,6 +194,7 @@
   #involvement,
   #evergreen,
   #process,
+  #story,
   #case-study,
   #included,
   #contact{
@@ -453,6 +456,46 @@
     outline-offset:4px;
   }
 
+  /* ---------- Storytelling is king ---------- */
+  .story{
+    padding-block:clamp(48px,8vh,96px);
+  }
+  .story__inner{width:100%}
+  .story__eyebrow{
+    margin:0 0 clamp(18px,3vh,32px);
+    color:var(--gold);
+    font-family:var(--montserrat);
+    font-size:clamp(11px,.85vw,13px);
+    font-weight:600;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+  }
+  .story__title{
+    margin:0;
+    max-width:18em;
+    color:#fff;
+    font-family:var(--heading);
+    font-size:clamp(44px,6.5vw,96px);
+    font-weight:700;
+    line-height:.95;
+    letter-spacing:-.02em;
+    text-wrap:pretty;
+  }
+  .story__body{
+    margin:clamp(24px,4vh,40px) 0 0;
+    max-width:34em;
+    color:#fff;
+    font-family:var(--inter);
+    font-size:clamp(18px,1.55vw,24px);
+    font-weight:400;
+    line-height:1.5;
+    letter-spacing:-.011em;
+    text-wrap:pretty;
+  }
+  .story__body + .story__body{
+    margin-top:clamp(16px,2.4vh,24px);
+  }
+
   /* ---------- Case study ---------- */
   .results{
     padding-block:clamp(64px,9vh,112px) clamp(96px,18vh,220px);
@@ -647,12 +690,14 @@
   .method [data-animate],
   .results [data-animate],
   .services [data-animate],
-  .process [data-animate]{--rise:18px}
+  .process [data-animate],
+  .story [data-animate]{--rise:18px}
   @media (prefers-reduced-motion:no-preference){
     .method [data-animate],
     .results [data-animate],
     .services [data-animate],
-    .process [data-animate]{
+    .process [data-animate],
+    .story [data-animate]{
       opacity:0;
       transform:translateY(var(--rise));
       transition:opacity .9s cubic-bezier(.22,.8,.24,1), transform .9s cubic-bezier(.22,.8,.24,1);
@@ -660,7 +705,8 @@
     .method [data-animate].is-in,
     .results [data-animate].is-in,
     .services [data-animate].is-in,
-    .process [data-animate].is-in{
+    .process [data-animate].is-in,
+    .story [data-animate].is-in{
       opacity:1;
       transform:none;
     }
@@ -1893,10 +1939,10 @@
     <section class="hero" id="top" aria-label="CHALANT CREATIVE">
       <div class="hero__stage">
         <div class="hero__lockup">
-          <img class="hero__tape" src="tape-b3.svg?v=process1" alt="" width="8000" height="900" aria-hidden="true">
+          <img class="hero__tape" src="tape-b3.svg?v=story1" alt="" width="8000" height="900" aria-hidden="true">
           <picture>
-            <source srcset="wordmark.svg?v=process1" type="image/svg+xml">
-            <img class="hero__logo" src="wordmark.png?v=process1" alt="CHALANT CREATIVE" width="1370" height="468">
+            <source srcset="wordmark.svg?v=story1" type="image/svg+xml">
+            <img class="hero__logo" src="wordmark.png?v=story1" alt="CHALANT CREATIVE" width="1370" height="468">
           </picture>
         </div>
       </div>
@@ -2385,6 +2431,15 @@
       </div>
     </section>
 
+    <section class="story" id="story" aria-labelledby="story-heading">
+      <div class="story__inner">
+        <p class="story__eyebrow" data-animate>Storytelling is king</p>
+        <h2 class="story__title" id="story-heading" data-animate>Storytelling Is King</h2>
+        <p class="story__body" data-animate>You can’t buy your way around a good story. A paid ad forces your content onto people’s feeds, and in doing so it tells them your work wasn’t strong enough for the algorithm to find on its own, so you paid Instagram to show it to them.</p>
+        <p class="story__body" data-animate>A story earns its place. People can feel the difference.</p>
+      </div>
+    </section>
+
     <section class="results" id="case-study" aria-labelledby="case-study-heading">
       <div class="results__inner">
         <p class="results__eyebrow" id="case-study-heading" data-animate>Case study</p>
@@ -2536,7 +2591,7 @@
 
 <script>
 (function(){
-  var nodes = document.querySelectorAll('.method [data-animate], .results [data-animate], .services [data-animate], .included [data-animate], .process [data-animate]');
+  var nodes = document.querySelectorAll('.method [data-animate], .results [data-animate], .services [data-animate], .included [data-animate], .process [data-animate], .story [data-animate]');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var motions = document.querySelectorAll('[data-motion]');
 
