@@ -195,7 +195,7 @@
   #evergreen,
   #process,
   #story,
-  #case-study,
+  #expectations,
   #included,
   #contact{
     scroll-margin-top:calc(var(--nav-h) + env(safe-area-inset-top, 0px) + 16px);
@@ -496,7 +496,7 @@
     margin-top:clamp(16px,2.4vh,24px);
   }
 
-  /* ---------- Case study ---------- */
+  /* ---------- What you can expect ---------- */
   .results{
     padding-block:clamp(64px,9vh,112px) clamp(96px,18vh,220px);
   }
@@ -554,136 +554,44 @@
     letter-spacing:.14em;
     text-transform:uppercase;
   }
-  .results__stats{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:0;
-    margin:clamp(48px,8vh,96px) 0 0;
-    padding:0;
-    list-style:none;
-  }
-  @media (min-width:800px){
-    .results__stats{grid-template-columns:repeat(4,minmax(0,1fr))}
-  }
-  .results__stat{
-    padding:clamp(22px,3.2vh,36px) clamp(16px,2vw,28px) clamp(26px,3.6vh,40px) 0;
-    border-top:1px solid rgba(255,255,255,.16);
-  }
-  @media (min-width:800px){
-    .results__stat:nth-child(4n+1),
-    .results__stats .results__stat:first-child{padding-left:0}
-    .results__stat{padding-right:clamp(16px,2vw,28px)}
-  }
-  .results__stat-num{
-    margin:0;
-    color:#fff;
-    font-family:var(--heading);
-    font-size:clamp(28px,3.4vw,48px);
-    font-weight:700;
-    line-height:1;
-    letter-spacing:-.02em;
-    font-variant-numeric:tabular-nums;
-  }
-  .results__stat-label{
-    margin:10px 0 0;
-    max-width:14em;
-    color:var(--gold);
-    font-family:var(--montserrat);
-    font-size:clamp(11px,.85vw,13px);
-    font-weight:500;
-    line-height:1.4;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-  }
-  .results__charts{
+  .results__expect{
     display:grid;
     grid-template-columns:1fr;
-    gap:clamp(48px,7vh,88px);
-    margin-top:clamp(72px,12vh,140px);
+    gap:clamp(44px,7vh,80px);
+    margin-top:clamp(56px,10vh,120px);
   }
-  @media (min-width:900px){
-    .results__charts{grid-template-columns:1.15fr .85fr}
-    .results__chart--wide{grid-column:1 / -1}
+  .results__expect .results__hero{margin-top:0}
+  @media (min-width:800px){
+    .results__expect{
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:0;
+    }
+    .results__expect-item{
+      padding-top:clamp(28px,4vh,44px);
+      border-top:1px solid rgba(232,201,10,.45);
+    }
+    .results__expect-item + .results__expect-item{
+      padding-left:clamp(32px,4vw,72px);
+      border-left:1px solid rgba(255,255,255,.14);
+    }
+    .results__expect-item:first-child{padding-right:clamp(32px,4vw,72px)}
+    .results__expect .results__hero-num{font-size:clamp(72px,10vw,150px)}
   }
-  .results__chart-title{
-    margin:0 0 8px;
-    color:#fff;
-    font-family:var(--heading);
-    font-size:clamp(24px,2.4vw,36px);
-    font-weight:700;
-    line-height:1.05;
-    letter-spacing:-.02em;
+  @media (max-width:799px){
+    .results__expect-item{
+      padding-top:clamp(22px,3.2vh,32px);
+      border-top:1px solid rgba(232,201,10,.45);
+    }
   }
-  .results__chart-note{
-    margin:0 0 clamp(22px,3vh,36px);
-    max-width:42em;
-    color:rgba(255,255,255,.62);
-    font-family:var(--inter);
-    font-size:clamp(13px,1vw,15px);
-    line-height:1.5;
+  .results__expect-note{
+    margin-top:clamp(48px,8vh,96px);
+    max-width:36em;
   }
-  .results__chart-body{
-    margin:clamp(20px,2.8vh,32px) 0 0;
-    max-width:34em;
-    color:rgba(255,255,255,.84);
-    font-family:var(--inter);
-    font-size:clamp(16px,1.25vw,20px);
-    font-weight:400;
-    line-height:1.5;
-    letter-spacing:-.011em;
-    text-wrap:pretty;
-  }
-  .chart{
-    display:block;
-    width:100%;
-    height:auto;
-    overflow:visible;
-  }
-  .chart text{fill:#fff}
-  .chart .axis,
-  .chart .grid{
-    stroke:rgba(255,255,255,.14);
-    stroke-width:1;
-    fill:none;
-  }
-  .chart .line{
-    fill:none;
-    stroke:var(--gold);
-    stroke-width:2.5;
-    stroke-linecap:round;
-    stroke-linejoin:round;
-  }
-  .chart .chart-dot{
-    fill:#000;
-    stroke:var(--gold);
-    stroke-width:2.5;
-  }
-  .chart .bar{fill:var(--gold)}
-  .chart .bar-track{fill:rgba(255,255,255,.08)}
-  .chart .lbl{
-    font-family:var(--montserrat),sans-serif;
-    font-size:11px;
-    font-weight:600;
-    letter-spacing:.06em;
-    text-transform:uppercase;
-  }
-  .chart .val{
-    font-family:var(--heading),sans-serif;
-    font-size:18px;
-    font-weight:700;
-    letter-spacing:-.02em;
-  }
-  .chart .tick{
-    font-family:var(--inter),sans-serif;
-    font-size:11px;
-    fill:rgba(255,255,255,.55);
-  }
-  .results__source{
-    margin:clamp(56px,8vh,96px) 0 0;
-    color:rgba(255,255,255,.48);
-    font-family:var(--inter);
-    font-size:clamp(12px,.9vw,14px);
-    letter-spacing:.01em;
+
+  /* Compact menu spacing so every section fits on one row */
+  @media (min-width:1024px){
+    .page-nav__list{justify-content:center;gap:clamp(.8rem,1.7vw,1.6rem)}
+    .page-nav__link{letter-spacing:.13em}
   }
 
   /* Scroll reveals */
@@ -713,50 +621,6 @@
     .method__row:nth-child(1){transition-delay:0s}
     .method__row:nth-child(2){transition-delay:.12s}
     .method__row:nth-child(3){transition-delay:.24s}
-    .results .line{
-      stroke-dasharray:1;
-      stroke-dashoffset:1;
-    }
-    .results .is-in .line{
-      animation:draw-line 1.4s cubic-bezier(.22,.8,.24,1) .2s forwards;
-    }
-    .results .chart-dot{
-      opacity:0;
-      transform-box:fill-box;
-      transform-origin:center;
-      transform:scale(.4);
-    }
-    .results .is-in .chart-dot{
-      animation:pop-dot .5s cubic-bezier(.22,.8,.24,1) forwards;
-    }
-    .results .is-in .chart-dot:nth-of-type(1){animation-delay:.35s}
-    .results .is-in .chart-dot:nth-of-type(2){animation-delay:.7s}
-    .results .is-in .chart-dot:nth-of-type(3){animation-delay:1.05s}
-    .results .bar{
-      transform-box:fill-box;
-      transform-origin:0 50%;
-      transform:scaleX(0);
-    }
-    .results .bar--up{transform-origin:50% 100%; transform:scaleY(0)}
-    .results .is-in .bar,
-    .results .is-in .bar--up{
-      animation:grow-bar 1s cubic-bezier(.22,.8,.24,1) forwards;
-    }
-    .results .is-in .bar:nth-of-type(1),
-    .results .is-in .bar--up:nth-of-type(1){animation-delay:.15s}
-    .results .is-in .bar:nth-of-type(2),
-    .results .is-in .bar--up:nth-of-type(2){animation-delay:.3s}
-    .results .is-in .bar:nth-of-type(3),
-    .results .is-in .bar--up:nth-of-type(3){animation-delay:.45s}
-    @keyframes draw-line{
-      to{stroke-dashoffset:0}
-    }
-    @keyframes pop-dot{
-      to{opacity:1;transform:scale(1)}
-    }
-    @keyframes grow-bar{
-      to{transform:scale(1)}
-    }
   }
 
 
@@ -2067,9 +1931,13 @@
   <nav class="page-nav" aria-label="On this page">
     <ul class="page-nav__list">
       <li><a class="page-nav__link" href="#mantra">The mantra</a></li>
+      <li><a class="page-nav__link" href="#story">Storytelling</a></li>
       <li><a class="page-nav__link" href="#process">Our process</a></li>
       <li><a class="page-nav__link" href="#architects">Services</a></li>
-      <li><a class="page-nav__link" href="#case-study">Case study</a></li>
+      <li><a class="page-nav__link" href="#evergreen">Evergreen</a></li>
+      <li><a class="page-nav__link" href="#expectations">Expectations</a></li>
+      <li><a class="page-nav__link" href="#included">No paid ads</a></li>
+      <li><a class="page-nav__link" href="#contact">Contact</a></li>
     </ul>
   </nav>
   <main>
@@ -2472,112 +2340,29 @@
       </div>
     </section>
 
-    <section class="results" id="case-study" aria-labelledby="case-study-heading">
+    <section class="results" id="expectations" aria-labelledby="expectations-heading">
       <div class="results__inner">
-        <p class="results__eyebrow" id="case-study-heading" data-animate>Case study</p>
-        <h2 class="results__title" data-animate><span>The first thirty days.</span> <span>Organic only.</span></h2>
-        <p class="results__lede" data-animate>For a Dallas-area hospitality business, CHALANT built a new account using an organic content strategy and a no-ad creative campaign.</p>
+        <h2 class="results__title" id="expectations-heading" data-animate>What you can expect</h2>
 
-        <div class="results__hero" data-animate>
-          <p class="results__hero-num">114,586</p>
-          <p class="results__hero-label">Views in 30 days</p>
+        <div class="results__expect">
+          <div class="results__expect-item results__hero" data-animate>
+            <p class="results__hero-num">100,000</p>
+            <p class="results__hero-label">Views in your first month</p>
+          </div>
+          <div class="results__expect-item results__hero" data-animate>
+            <p class="results__hero-num">1,000,000</p>
+            <p class="results__hero-label">Views in your first 90 days</p>
+          </div>
         </div>
 
-        <ul class="results__stats">
-          <li class="results__stat" data-animate>
-            <p class="results__stat-num">22,459</p>
-            <p class="results__stat-label">Viewers</p>
-          </li>
-          <li class="results__stat" data-animate>
-            <p class="results__stat-num">5,346</p>
-            <p class="results__stat-label">Profile visits</p>
-          </li>
-          <li class="results__stat" data-animate>
-            <p class="results__stat-num">3,268</p>
-            <p class="results__stat-label">Interactions</p>
-          </li>
-          <li class="results__stat" data-animate>
-            <p class="results__stat-num">288</p>
-            <p class="results__stat-label">Link taps</p>
-          </li>
-          <li class="results__stat" data-animate>
-            <p class="results__stat-num">150 → 647</p>
-            <p class="results__stat-label">Followers, +331%</p>
-          </li>
-          <li class="results__stat" data-animate>
-            <p class="results__stat-num">54.3%</p>
-            <p class="results__stat-label">of views from non-followers</p>
-          </li>
-        </ul>
-
-        <div class="results__charts">
-          <figure class="results__chart results__chart--wide" data-animate>
-            <figcaption class="results__chart-title">Followers</figcaption>
-            <svg class="chart" viewBox="0 0 800 320" role="img" aria-label="Follower counts on day 1 and at one month: 150 and 647.">
-              <line class="grid" x1="72" y1="48" x2="760" y2="48"/>
-              <line class="grid" x1="72" y1="124" x2="760" y2="124"/>
-              <line class="grid" x1="72" y1="200" x2="760" y2="200"/>
-              <line class="axis" x1="72" y1="276" x2="760" y2="276"/>
-              <text class="tick" x="64" y="52" text-anchor="end">700</text>
-              <text class="tick" x="64" y="128" text-anchor="end">450</text>
-              <text class="tick" x="64" y="204" text-anchor="end">200</text>
-              <text class="tick" x="64" y="280" text-anchor="end">0</text>
-              <polyline class="line" pathLength="1" points="120,227.14 680,65.26"/>
-              <circle class="chart-dot" cx="120" cy="227.14" r="6"/>
-              <circle class="chart-dot" cx="680" cy="65.26" r="6"/>
-              <text class="val" x="120" y="214" text-anchor="middle">150</text>
-              <text class="val" x="680" y="52" text-anchor="middle">647</text>
-              <text class="lbl" x="120" y="302" text-anchor="middle">Day 1</text>
-              <text class="lbl" x="680" y="302" text-anchor="middle">One Month</text>
-            </svg>
-          </figure>
-
-          <figure class="results__chart" data-animate>
-            <figcaption class="results__chart-title">Views by format</figcaption>
-            <p class="results__chart-note">Share of views across Reels, Stories, and feed posts.</p>
-            <svg class="chart" viewBox="0 0 520 220" role="img" aria-label="Views by format: Reels 47.8 percent, Stories 37.6 percent, Posts 14.7 percent.">
-              <rect class="bar-track" x="150" y="18" width="340" height="28" rx="2"/>
-              <rect class="bar" x="150" y="18" width="162.52" height="28" rx="2"/>
-              <text class="lbl" x="0" y="37">Reels</text>
-              <text class="val" x="504" y="39" text-anchor="end">47.8%</text>
-
-              <rect class="bar-track" x="150" y="80" width="340" height="28" rx="2"/>
-              <rect class="bar" x="150" y="80" width="127.84" height="28" rx="2"/>
-              <text class="lbl" x="0" y="99">Stories</text>
-              <text class="val" x="504" y="101" text-anchor="end">37.6%</text>
-
-              <rect class="bar-track" x="150" y="142" width="340" height="28" rx="2"/>
-              <rect class="bar" x="150" y="142" width="49.98" height="28" rx="2"/>
-              <text class="lbl" x="0" y="161">Posts</text>
-              <text class="val" x="504" y="163" text-anchor="end">14.7%</text>
-            </svg>
-          </figure>
-
-          <figure class="results__chart" data-animate>
-            <figcaption class="results__chart-title">Reach</figcaption>
-            <p class="results__chart-note">A strong content strategy reaches at least half its audience from outside its followers. Here, 54.3% of views came from people who were not already following.</p>
-            <svg class="chart" viewBox="0 0 520 220" role="img" aria-label="Reach: views from followers 45.7 percent and from non-followers 54.3 percent.">
-              <rect class="bar-track" x="150" y="40" width="340" height="36" rx="2"/>
-              <rect class="bar" x="150" y="40" width="155.38" height="36" rx="2"/>
-              <text class="lbl" x="0" y="63">Followers</text>
-              <text class="val" x="504" y="65" text-anchor="end">45.7%</text>
-
-              <rect class="bar-track" x="150" y="116" width="340" height="36" rx="2"/>
-              <rect class="bar" x="150" y="116" width="184.62" height="36" rx="2"/>
-              <text class="lbl" x="0" y="139">Non-followers</text>
-              <text class="val" x="504" y="141" text-anchor="end">54.3%</text>
-            </svg>
-          </figure>
-        </div>
-
-        <p class="results__source">Source: Instagram Insights, last 30 days through Oct 30, 2026.</p>
+        <p class="results__lede results__expect-note" data-animate>Every campaign is built to reach 100,000 views in your first month and one million in your first 90 days.</p>
       </div>
     </section>
 
     <section class="included" id="included" aria-labelledby="included-heading">
       <div class="included__inner">
         <p class="included__eyebrow" data-animate>What's included</p>
-        <h2 class="included__title" id="included-heading" data-animate>The work, without paid ads.</h2>
+        <h2 class="included__title" id="included-heading" data-animate>No paid ads</h2>
         <div class="included__grid">
           <div class="included__group">
             <h3>Strategy</h3>
@@ -3088,6 +2873,10 @@
       targets.forEach(function(t){
         if (t.el.getBoundingClientRect().top <= line) current = t.link;
       });
+      var doc = document.documentElement;
+      if (targets.length && window.pageYOffset + window.innerHeight >= doc.scrollHeight - 2){
+        current = targets[targets.length - 1].link;
+      }
       setCurrent(current || (targets[0] && targets[0].link));
     }
     window.addEventListener('scroll', updateCurrent, {passive:true});
